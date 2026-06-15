@@ -42,15 +42,75 @@ adapter seams — set the env vars and it switches to the real backend with no a
 - **i18n** — uses a `[locale]` route segment + `src/i18n/utils.ts` (instead of `astro-i18next`)
   so one page source renders both `/id/*` and `/en/*` as SSG with full control.
 
+## Requirements
+
+| Tool | Version | Notes |
+|---|---|---|
+| **Node.js** | `18.20.8+`, `20.3.0+`, or **`22 LTS`+** (works on 26) | Required. Astro 5 runtime. Check with `node -v`. |
+| **npm** | `9+` (ships with Node) | Or use `pnpm` / `yarn` if you prefer. Check with `npm -v`. |
+| **Git** | any recent | To clone the repo. |
+| Modern browser | Chrome / Edge / Safari / Firefox | The `/scan` QR check-in needs the `BarcodeDetector` API → **Chrome or Android**. |
+
+**Optional — only if you want them:**
+
+| Dependency | Needed for | How |
+|---|---|---|
+| **Chromium** (via Puppeteer) | Generating downloadable **PDF tickets** | `npx puppeteer browsers install chrome`. Without it, tickets still work as an on-screen printable page. |
+| **Strapi v5 + PostgreSQL** | Real event CMS instead of sample JSON | Set `PUBLIC_STRAPI_URL` + `STRAPI_API_TOKEN` in `.env`. |
+| **Mailjet account** | Actually sending confirmation emails | Set `MAILJET_API_KEY` + `MAILJET_SECRET_KEY`. Without it, emails are written to `data/outbox/`. |
+| **WordPress** (`blog.smartsalarypro.com`) | Populating the blog section | Set `WP_BLOG_URL` + `WP_EVENTS_CATEGORY_ID`. Without it, the blog page is empty. |
+
+> The MVP runs fully with **just Node + npm** — every external service above degrades gracefully when not configured.
+
 ## Getting started
 
+**1. Clone**
+
 ```bash
-cp .env.example .env        # fill in Strapi / Mailjet / WP values when ready
-npm install                 # PUPPETEER_SKIP_DOWNLOAD=true npm install to skip Chromium
-npm run dev                 # http://localhost:4321  (root redirects to /id/)
+git clone https://github.com/mewt/smartsalaryevents.git
+cd smartsalaryevents
 ```
 
-Production:
+**2. Configure environment**
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env`. The one value you'll likely want to set for local use is the admin password:
+
+```
+ADMIN_TOKEN=Admin123
+```
+
+(All other values can stay blank — the app falls back to sample data, an offline email outbox, and the on-screen ticket.)
+
+**3. Install dependencies**
+
+```bash
+npm install
+# To skip the ~Chromium download (faster install; PDF falls back to printable page):
+# PUPPETEER_SKIP_DOWNLOAD=true npm install
+```
+
+**4. Run the dev server**
+
+```bash
+npm run dev
+```
+
+Open **http://localhost:4321** (root redirects to `/id/`). Admin login is at **/admin** (password = your `ADMIN_TOKEN`).
+
+### Available scripts
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Start the dev server with hot reload (http://localhost:4321). |
+| `npm run build` | Production build into `dist/`. |
+| `npm run preview` | Preview the production build locally. |
+| `npm start` | Run the built standalone Node server (`dist/server/entry.mjs`). |
+
+### Production
 
 ```bash
 npm run build
