@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { locales, useTranslations, type Locale } from '../../../i18n/utils';
+import { getBlogPosts } from '../../../lib/wp';
+import { formatDate } from '../../../lib/format';
+
+export async function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const posts = await getBlogPosts();
+---
+
+<Base title={t('blog.title')} description={t('blog.subtitle')}>
+  <section class="bg-brand-50">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h1 class="text-3xl font-extrabold">{t('blog.title')}</h1>
+      <p class="mt-2 text-gray-600">{t('blog.subtitle')}</p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    {posts.length === 0 ? (
+      <p class="text-center text-gray-500 py-16">{t('blog.empty')}</p>
+    ) : (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p) => (
+          <a href={`/${locale}/blog/${p.slug}`} class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white hover:shadow-lg transition-all">
+            <div class="aspect-[16/9] bg-brand-50 overflow-hidden">
+              {p.featuredImage ? (
+                <img src={p.featuredImage} alt="" class="h-full w-full object-cover group-hover:scale-105 transition-transform" loading="lazy" />
+              ) : (
+                <div class="h-full w-full grid place-items-center text-brand/30 text-4xl font-black">SSP</div>
+              )}
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-gray-500">{formatDate(p.date, locale)} · {t('blog.by')} {p.author}</p>
+              <h2 class="mt-2 font-bold leading-snug line-clamp-2 group-hover:text-brand" set:html={p.title} />
+              <div class="mt-2 text-sm text-gray-600 line-clamp-3" set:html={p.excerpt} />
+              <span class="mt-auto pt-4 text-sm font-medium text-brand">{t('blog.readMore')} →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</Base>

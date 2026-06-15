@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Render WordPress block HTML inside the event site's own type scale (PRD §8). */
+.wp-content :where(p) {
+  @apply my-4 leading-relaxed text-gray-700;
+}
+.wp-content :where(h2) {
+  @apply mt-8 mb-3 text-2xl font-bold;
+}
+.wp-content :where(h3) {
+  @apply mt-6 mb-2 text-xl font-semibold;
+}
+.wp-content :where(ul) {
+  @apply my-4 list-disc pl-6 text-gray-700;
+}
+.wp-content :where(a) {
+  @apply text-brand underline;
+}
+.wp-content :where(img) {
+  @apply my-4 rounded-lg;
+}
+
+.prose-event :where(p) {
+  @apply my-3 leading-relaxed text-gray-700;
+}

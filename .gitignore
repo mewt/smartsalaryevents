@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+data/registrations.json
+data/tickets/
+data/outbox/
+*.log
+.DS_Store

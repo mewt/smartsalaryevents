@@ -1,0 +1,56 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getLocaleFromUrl, useTranslations } from '../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+const base = `/${locale}`;
+const links = [
+  { href: `${base}/`, label: t('nav.events') },
+  { href: `${base}/blog`, label: t('nav.blog') },
+];
+---
+
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+  <nav class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between" x-data="{ open: false }">
+    <a href={`${base}/`} class="flex items-center gap-2 font-extrabold text-brand text-lg">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white text-sm">SSP</span>
+      <span class="hidden sm:inline">Events</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-6">
+      {links.map((l) => <a href={l.href} class="text-gray-700 hover:text-brand font-medium">{l.label}</a>)}
+      <LanguageSwitcher />
+    </div>
+
+    <div class="md:hidden flex items-center gap-2">
+      <LanguageSwitcher />
+      <button
+        @click="open = !open"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-gray-100"
+        aria-label="Menu"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div
+      x-show="open"
+      x-cloak
+      @click.outside="open = false"
+      class="absolute top-16 left-0 right-0 bg-white border-b border-gray-200 md:hidden"
+    >
+      <div class="flex flex-col p-4 gap-1">
+        {links.map((l) => (
+          <a href={l.href} class="px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100 font-medium">{l.label}</a>
+        ))}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  [x-cloak] { display: none !important; }
+</style>

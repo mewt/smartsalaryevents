@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import { locales, useTranslations, type Locale } from '../../i18n/utils';
+import { getEvents } from '../../lib/data';
+import { eventTitle } from '../../lib/types';
+
+export async function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const events = await getEvents();
+
+// Build category list from the events present.
+const categories = Array.from(new Set(events.map((e) => e.category)));
+
+// Provide a search index for the Alpine client filter.
+const index = events.map((e) => ({
+  slug: e.slug,
+  category: e.category,
+  haystack: (eventTitle(e, locale) + ' ' + e.tags.join(' ')).toLowerCase(),
+}));
+---
+
+<Base title={t('listing.title')} description={t('listing.subtitle')}>
+  <section class="bg-brand text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 lg:py-20">
+      <h1 class="text-3xl lg:text-5xl font-extrabold leading-tight max-w-2xl">{t('listing.title')}</h1>
+      <p class="mt-4 text-lg text-brand-50 max-w-xl">{t('listing.subtitle')}</p>
+    </div>
+  </section>
+
+  <div
+    class="mx-auto max-w-6xl px-4 py-8"
+    x-data={`{
+      q: '',
+      cat: 'all',
+      index: ${JSON.stringify(index)},
+      match(slug) {
+        const item = this.index.find(i => i.slug === slug);
+        if (!item) return true;
+        const okCat = this.cat === 'all' || item.category === this.cat;
+        const okQ = !this.q || item.haystack.includes(this.q.toLowerCase());
+        return okCat && okQ;
+      },
+      get visible() { return this.index.filter(i => this.match(i.slug)).length; }
+    }`}
+  >
+    {events.length === 0 ? (
+      <p class="text-center text-gray-500 py-16">{t('listing.empty')}</p>
+    ) : (
+      <>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
+          <input
+            type="search"
+            x-model="q"
+            placeholder={t('listing.search')}
+            class="w-full sm:max-w-xs rounded-xl border border-gray-300 px-4 py-3 focus:border-brand focus:ring-1 focus:ring-brand outline-none"
+          />
+          <div class="flex flex-wrap gap-2">
+            <button
+              @click="cat = 'all'"
+              :class="cat === 'all' ? 'bg-brand text-white' : 'bg-white text-gray-700 border border-gray-300'"
+              class="rounded-full px-4 py-2 text-sm font-medium min-h-[44px]"
+            >{t('listing.filter.all')}</button>
+            {categories.map((c) => (
+              <button
+                @click={`cat = '${c}'`}
+                :class={`cat === '${c}' ? 'bg-brand text-white' : 'bg-white text-gray-700 border border-gray-300'`}
+                class="rounded-full px-4 py-2 text-sm font-medium min-h-[44px]"
+              >{t(`category.${c}`)}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+          {events.map((e) => (
+            <div x-show={`match('${e.slug}')`}>
+              <EventCard event={e} locale={locale} />
+            </div>
+          ))}
+        </div>
+
+        <p x-show="visible === 0" x-cloak class="text-center text-gray-500 py-16">
+          {t('listing.noresults')}
+        </p>
+      </>
+    )}
+  </div>
+</Base>
+
+<style>[x-cloak] { display: none !important; }</style>

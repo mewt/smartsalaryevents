@@ -1,0 +1,27 @@
+---
+import { getLocaleFromUrl, localizePath } from '../i18n/utils';
+
+const current = getLocaleFromUrl(Astro.url);
+const path = Astro.url.pathname;
+const options = [
+  { code: 'id', label: '🇮🇩 ID', href: localizePath(path, 'id') },
+  { code: 'en', label: '🇬🇧 EN', href: localizePath(path, 'en') },
+] as const;
+---
+
+<div class="flex items-center gap-1 text-sm" role="group" aria-label="Language">
+  {
+    options.map((o) => (
+      <a
+        href={o.href}
+        class:list={[
+          'px-2 py-1 rounded-md font-medium transition-colors',
+          current === o.code ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100',
+        ]}
+        aria-current={current === o.code ? 'true' : undefined}
+      >
+        {o.label}
+      </a>
+    ))
+  }
+</div>

@@ -1,0 +1,59 @@
+---
+export const prerender = false; // SSR — depends on the new registration
+
+import Base from '../../../../layouts/Base.astro';
+import { useTranslations, isLocale, defaultLocale, type Locale } from '../../../../i18n/utils';
+import { getEventBySlug } from '../../../../lib/data';
+import { findByUUID } from '../../../../lib/store';
+import { eventTitle } from '../../../../lib/types';
+
+const localeParam = Astro.params.locale;
+const locale: Locale = isLocale(localeParam) ? localeParam : defaultLocale;
+const slug = Astro.params.slug!;
+const t = useTranslations(locale);
+
+const uuid = Astro.url.searchParams.get('uuid') || '';
+const existing = Astro.url.searchParams.get('existing') === '1';
+
+const event = await getEventBySlug(slug);
+const reg = uuid ? await findByUUID(uuid) : undefined;
+if (!event || !reg) return Astro.redirect(`/${locale}/`);
+
+const title = eventTitle(event, locale);
+const ticketUrl = `/tickets/${reg.ticketUUID}`;
+const pdfUrl = `/api/ticket/${reg.ticketUUID}`;
+const shareText = encodeURIComponent(
+  (locale === 'en' ? `I'm attending ${title}! ` : `Saya akan hadir di ${title}! `) +
+    `${Astro.url.origin}/${locale}/events/${slug}`
+);
+---
+
+<Base title={t('success.title')}>
+  <div class="mx-auto max-w-lg px-4 py-12 text-center">
+    <div class="mx-auto h-16 w-16 grid place-items-center rounded-full bg-green-100 text-green-600">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+
+    <h1 class="mt-5 text-2xl font-extrabold">
+      {existing ? t('form.alreadyRegistered') : t('success.title')}
+    </h1>
+    <p class="mt-2 text-gray-600">{t('success.message')}</p>
+    <p class="mt-1 text-sm text-gray-500">{t('success.emailNotice', { email: reg.email })}</p>
+
+    <div class="mt-8 space-y-3">
+      <a href={pdfUrl} class="block w-full rounded-xl bg-brand py-3.5 font-semibold text-white hover:bg-brand-700">
+        {t('success.download')}
+      </a>
+      <a href={ticketUrl} class="block w-full rounded-xl border border-gray-300 bg-white py-3.5 font-semibold text-gray-800 hover:bg-gray-50">
+        {t('success.viewTicket')}
+      </a>
+      <a href={`https://wa.me/?text=${shareText}`} class="block w-full rounded-xl bg-green-500 py-3.5 font-semibold text-white hover:bg-green-600">
+        {t('success.shareWhatsapp')}
+      </a>
+    </div>
+
+    <a href={`/${locale}/`} class="mt-8 inline-block text-sm text-brand hover:underline">{t('success.backToEvents')}</a>
+  </div>
+</Base>

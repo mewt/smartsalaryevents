@@ -1,0 +1,54 @@
+---
+export const prerender = false; // SSR — unique per UUID (PRD §3)
+
+import Base from '../../layouts/Base.astro';
+import { useTranslations, type Locale } from '../../i18n/utils';
+import { findByUUID } from '../../lib/store';
+import { getEventBySlug } from '../../lib/data';
+import { renderTicketCard, renderTicketCardCss } from '../../lib/ticket';
+
+const uuid = Astro.params.uuid!;
+const reg = await findByUUID(uuid);
+const event = reg ? await getEventBySlug(reg.eventSlug) : undefined;
+
+const locale: Locale = reg?.locale ?? 'id';
+const t = useTranslations(locale);
+
+let cardHtml = '';
+if (reg && event) {
+  cardHtml = await renderTicketCard(reg, event, locale);
+}
+const css = renderTicketCardCss();
+const pdfUrl = `/api/ticket/${uuid}`;
+---
+
+<Base title={t('ticket.title')}>
+  {!reg || !event ? (
+    <div class="mx-auto max-w-md px-4 py-20 text-center">
+      <p class="text-lg text-gray-600">{t('ticket.notFound')}</p>
+      <a href="/id/" class="mt-4 inline-block text-brand hover:underline">{t('success.backToEvents')}</a>
+    </div>
+  ) : (
+    <div class="mx-auto max-w-3xl px-4 py-8">
+      <div class="ticket-wrap" set:html={cardHtml} />
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 print:hidden">
+        <a href={pdfUrl} class="flex-1 rounded-xl bg-brand py-3 text-center font-semibold text-white hover:bg-brand-700">
+          {t('ticket.download')}
+        </a>
+        <button onclick="window.print()" class="flex-1 rounded-xl border border-gray-300 bg-white py-3 font-semibold text-gray-800 hover:bg-gray-50">
+          {t('ticket.print')}
+        </button>
+      </div>
+    </div>
+  )}
+
+  <style set:html={css}></style>
+  <style>
+    .ticket-wrap { padding: 8px 0; }
+    @media print {
+      header, footer, .print\:hidden { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</Base>

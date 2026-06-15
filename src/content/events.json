@@ -1,0 +1,123 @@
+[
+  {
+    "id": "1",
+    "title_id": "Webinar: Optimasi Payroll & Pajak PPh 21 Terbaru 2026",
+    "title_en": "Webinar: Optimizing Payroll & the Latest 2026 PPh 21 Tax Rules",
+    "slug": "webinar-optimasi-payroll-pph21-2026",
+    "status": "published",
+    "startDateTime": "2026-07-10T09:00:00+07:00",
+    "endDateTime": "2026-07-10T11:00:00+07:00",
+    "locationType": "virtual",
+    "venueAddress": "",
+    "virtualLink": "https://zoom.us/j/smartsalarypro-webinar",
+    "bannerImage": "/images/event-payroll.svg",
+    "description_id": "<p>Pelajari cara mengoptimalkan proses payroll dan memahami aturan PPh 21 terbaru tahun 2026. Sesi ini dirancang khusus untuk para profesional HR dan finance yang ingin memastikan kepatuhan pajak sekaligus efisiensi penggajian.</p><p>Dapatkan studi kasus nyata, template perhitungan, dan sesi tanya jawab langsung dengan pakar payroll SmartSalaryPro.</p>",
+    "description_en": "<p>Learn how to optimize your payroll process and understand the latest 2026 PPh 21 tax rules. This session is designed for HR and finance professionals who want to ensure tax compliance while improving payroll efficiency.</p><p>Get real case studies, calculation templates, and a live Q&A with SmartSalaryPro's payroll experts.</p>",
+    "agenda": [
+      { "time": "09:00", "topic_id": "Pembukaan & Tren Payroll 2026", "topic_en": "Opening & 2026 Payroll Trends", "speaker": "Dina Pratiwi" },
+      { "time": "09:30", "topic_id": "Aturan PPh 21 Terbaru & Implikasinya", "topic_en": "Latest PPh 21 Rules & Implications", "speaker": "Rudi Hartono" },
+      { "time": "10:30", "topic_id": "Sesi Tanya Jawab", "topic_en": "Q&A Session", "speaker": "" }
+    ],
+    "speakers": [
+      {
+        "id": "s1",
+        "name": "Dina Pratiwi",
+        "title": "Head of Payroll Operations",
+        "company": "SmartSalaryPro",
+        "bio_id": "Dina memiliki pengalaman lebih dari 10 tahun dalam manajemen payroll untuk perusahaan multinasional.",
+        "bio_en": "Dina has over 10 years of experience in payroll management for multinational companies.",
+        "photo": "/images/speaker-1.svg",
+        "linkedIn": "https://linkedin.com"
+      },
+      {
+        "id": "s2",
+        "name": "Rudi Hartono",
+        "title": "Tax Consultant",
+        "company": "SmartSalaryPro",
+        "bio_id": "Rudi adalah konsultan pajak bersertifikat dengan spesialisasi PPh 21 dan kepatuhan korporat.",
+        "bio_en": "Rudi is a certified tax consultant specializing in PPh 21 and corporate compliance.",
+        "photo": "/images/speaker-2.svg",
+        "linkedIn": "https://linkedin.com"
+      }
+    ],
+    "capacity": 200,
+    "registrationDeadline": "2026-07-09T23:59:00+07:00",
+    "price": 0,
+    "category": "webinar",
+    "tags": ["payroll", "pajak", "compliance"]
+  },
+  {
+    "id": "2",
+    "title_id": "Workshop: Membangun Sistem HRIS yang Efektif",
+    "title_en": "Workshop: Building an Effective HRIS System",
+    "slug": "workshop-hris-efektif",
+    "status": "published",
+    "startDateTime": "2026-08-05T13:00:00+07:00",
+    "endDateTime": "2026-08-05T17:00:00+07:00",
+    "locationType": "physical",
+    "venueAddress": "SmartSalaryPro HQ, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan",
+    "virtualLink": "",
+    "bannerImage": "/images/event-hris.svg",
+    "description_id": "<p>Workshop tatap muka selama setengah hari untuk membangun dan mengelola sistem HRIS yang efektif di perusahaan Anda. Peserta akan praktik langsung dengan studi kasus dan mendapatkan sertifikat kehadiran.</p>",
+    "description_en": "<p>A half-day in-person workshop on building and managing an effective HRIS system at your company. Participants will work through hands-on case studies and receive a certificate of attendance.</p>",
+    "agenda": [
+      { "time": "13:00", "topic_id": "Registrasi & Networking", "topic_en": "Registration & Networking", "speaker": "" },
+      { "time": "13:30", "topic_id": "Fondasi HRIS Modern", "topic_en": "Foundations of Modern HRIS", "speaker": "Sarah Wijaya" },
+      { "time": "15:00", "topic_id": "Praktik: Implementasi Modul", "topic_en": "Hands-on: Module Implementation", "speaker": "Sarah Wijaya" }
+    ],
+    "speakers": [
+      {
+        "id": "s3",
+        "name": "Sarah Wijaya",
+        "title": "Product Lead, HRIS",
+        "company": "SmartSalaryPro",
+        "bio_id": "Sarah memimpin pengembangan produk HRIS dan telah membantu ratusan perusahaan melakukan transformasi digital HR.",
+        "bio_en": "Sarah leads HRIS product development and has helped hundreds of companies with HR digital transformation.",
+        "photo": "/images/speaker-3.svg",
+        "linkedIn": "https://linkedin.com"
+      }
+    ],
+    "capacity": 40,
+    "registrationDeadline": "2026-08-03T23:59:00+07:00",
+    "price": 0,
+    "category": "workshop",
+    "tags": ["hris", "hr", "workshop"]
+  },
+  {
+    "id": "3",
+    "title_id": "Networking Night: HR Leaders Jakarta",
+    "title_en": "Networking Night: HR Leaders Jakarta",
+    "slug": "networking-night-hr-leaders-jakarta",
+    "status": "published",
+    "startDateTime": "2026-09-18T18:30:00+07:00",
+    "endDateTime": "2026-09-18T21:00:00+07:00",
+    "locationType": "hybrid",
+    "venueAddress": "The Hall Senayan City, Jakarta",
+    "virtualLink": "https://zoom.us/j/smartsalarypro-networking",
+    "bannerImage": "/images/event-networking.svg",
+    "description_id": "<p>Malam networking eksklusif untuk para pemimpin HR di Jakarta. Bertemu rekan seprofesi, berbagi praktik terbaik, dan membangun koneksi. Tersedia juga akses virtual bagi yang tidak dapat hadir langsung.</p>",
+    "description_en": "<p>An exclusive networking night for HR leaders in Jakarta. Meet peers, share best practices, and build connections. Virtual access is also available for those who cannot attend in person.</p>",
+    "agenda": [
+      { "time": "18:30", "topic_id": "Registrasi & Welcome Drink", "topic_en": "Registration & Welcome Drink", "speaker": "" },
+      { "time": "19:00", "topic_id": "Panel: Masa Depan HR di Indonesia", "topic_en": "Panel: The Future of HR in Indonesia", "speaker": "Dina Pratiwi" },
+      { "time": "20:00", "topic_id": "Free Networking", "topic_en": "Free Networking", "speaker": "" }
+    ],
+    "speakers": [
+      {
+        "id": "s1",
+        "name": "Dina Pratiwi",
+        "title": "Head of Payroll Operations",
+        "company": "SmartSalaryPro",
+        "bio_id": "Dina memiliki pengalaman lebih dari 10 tahun dalam manajemen payroll untuk perusahaan multinasional.",
+        "bio_en": "Dina has over 10 years of experience in payroll management for multinational companies.",
+        "photo": "/images/speaker-1.svg",
+        "linkedIn": "https://linkedin.com"
+      }
+    ],
+    "capacity": 0,
+    "registrationDeadline": "2026-09-17T23:59:00+07:00",
+    "price": 0,
+    "category": "networking",
+    "tags": ["networking", "hr", "jakarta"]
+  }
+]

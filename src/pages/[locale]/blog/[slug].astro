@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { locales, useTranslations, type Locale } from '../../../i18n/utils';
+import { getBlogPosts } from '../../../lib/wp';
+import { formatDate } from '../../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts(50);
+  return locales.flatMap((locale) =>
+    posts.map((post) => ({ params: { locale, slug: post.slug }, props: { post } }))
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const { post } = Astro.props;
+---
+
+<Base title={post.title.replace(/<[^>]+>/g, '')}>
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <a href={`/${locale}/blog`} class="text-sm text-brand hover:underline">← {t('blog.backToBlog')}</a>
+    <h1 class="mt-4 text-3xl font-extrabold leading-tight" set:html={post.title} />
+    <p class="mt-2 text-sm text-gray-500">{formatDate(post.date, locale)} · {t('blog.by')} {post.author}</p>
+    {post.featuredImage && (
+      <img src={post.featuredImage} alt="" class="mt-6 w-full rounded-2xl" />
+    )}
+    <div class="wp-content mt-8" set:html={post.content} />
+  </article>
+</Base>

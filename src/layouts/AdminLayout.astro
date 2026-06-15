@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  active?: 'dashboard' | 'scanner';
+}
+const { title = 'Admin', active } = Astro.props;
+const nav = [
+  { key: 'dashboard', label: 'Dashboard', href: '/admin' },
+  { key: 'scanner', label: 'Check-in Scanner', href: '/scan' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · SmartSalaryPro Admin</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+    <header class="bg-white border-b border-gray-200">
+      <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
+        <a href="/admin" class="flex items-center gap-2 font-extrabold text-brand text-lg">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white text-sm">SSP</span>
+          <span>Admin</span>
+        </a>
+        <nav class="flex items-center gap-1 sm:gap-4 text-sm">
+          {nav.map((n) => (
+            <a
+              href={n.href}
+              class:list={[
+                'px-3 py-2 rounded-lg font-medium',
+                active === n.key ? 'bg-brand-50 text-brand' : 'text-gray-600 hover:bg-gray-100',
+              ]}
+            >{n.label}</a>
+          ))}
+          <a href="/api/admin-logout" class="px-3 py-2 rounded-lg font-medium text-gray-600 hover:bg-gray-100">Logout</a>
+        </nav>
+      </div>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <slot />
+    </main>
+    <script>
+      import Alpine from 'alpinejs';
+      window.Alpine = Alpine;
+      Alpine.start();
+    </script>
+  </body>
+</html>
